@@ -1,0 +1,86 @@
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --card-2: #1c2330;
+  --border: #2a3038;
+  --text: #e8ebf0;
+  --dim: #9aa4b0;
+  --accent: #39d353;
+  --accent-dark: #238636;
+  --danger: #f85149;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+input {
+  font: inherit;
+  color: var(--text);
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+input:focus {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: -1px;
+}
+
+input::placeholder {
+  color: var(--dim);
+  opacity: 0.7;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.page {
+  flex: 1;
+  padding: 16px 16px 120px;
+}
+
+.dim {
+  color: var(--dim);
+}
