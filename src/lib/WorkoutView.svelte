@@ -12,13 +12,30 @@
   }
 
   const startedAt = new Date().toISOString();
-  const t0 = Date.now();
   let elapsed = $state(0);
+  let running = $state(true);
+  let base = 0; // active seconds accumulated before the current running segment
+  let segStart = Date.now();
 
   $effect(() => {
-    const iv = setInterval(() => (elapsed = Math.floor((Date.now() - t0) / 1000)), 1000);
+    if (!running) return;
+    const iv = setInterval(
+      () => (elapsed = base + Math.floor((Date.now() - segStart) / 1000)),
+      1000
+    );
     return () => clearInterval(iv);
   });
+
+  function togglePause() {
+    if (running) {
+      base = base + Math.floor((Date.now() - segStart) / 1000);
+      elapsed = base;
+      running = false;
+    } else {
+      segStart = Date.now();
+      running = true;
+    }
+  }
 
   let rows = $state(
     split.exercises.map((ex) => ({
@@ -94,8 +111,21 @@
   </button>
   <div class="title">
     <h1>{split.name}</h1>
-    <p class="timer">{fmtDuration(elapsed)}</p>
+    <p class="timer" class:paused={!running}>
+      {fmtDuration(elapsed)}{#if !running}<span class="paused-tag">paused</span>{/if}
+    </p>
   </div>
+  <button
+    class="icon-btn pause"
+    onclick={togglePause}
+    aria-label={running ? 'Pause workout' : 'Resume workout'}
+  >
+    {#if running}
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+    {:else}
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+    {/if}
+  </button>
 </header>
 
 {#if prev}
@@ -190,6 +220,26 @@
     font-weight: 700;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
+  }
+
+  .timer.paused {
+    color: var(--dim);
+  }
+
+  .paused-tag {
+    margin-left: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--card-2);
+    border-radius: 6px;
+    padding: 3px 7px;
+    vertical-align: middle;
+  }
+
+  .icon-btn.pause {
+    color: var(--accent);
   }
 
   .prev-note {
