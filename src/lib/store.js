@@ -37,7 +37,9 @@ function createStore() {
     deleteSplit: (id) =>
       update((d) => ({ ...d, splits: d.splits.filter((s) => s.id !== id) })),
     addSession: (session) =>
-      update((d) => ({ ...d, sessions: [...d.sessions, session] }))
+      update((d) => ({ ...d, sessions: [...d.sessions, session] })),
+    deleteSession: (id) =>
+      update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== id) }))
   };
 }
 
